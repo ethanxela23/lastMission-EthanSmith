@@ -1,8 +1,11 @@
 // @ts-expect-error Bootstrap JS has no bundled TypeScript declarations in this project
 import { Tooltip } from 'bootstrap';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import CartSummary from './CartSummary';
 import { useCart } from '../context/CartContext';
+
+const API_BASE = import.meta.env.VITE_API_URL ?? '';
 
 interface Book {
   bookId: number;
@@ -52,14 +55,14 @@ function BookList() {
   }, [books]);
 
   useEffect(() => {
-    const categoriesUrl = 'http://localhost:5000/api/book/categories';
+    const categoriesUrl = `${API_BASE}/api/book/categories`;
     fetch(categoriesUrl)
       .then((res) => res.json())
       .then((data) => setCategories(data));
   }, []);
 
   useEffect(() => {
-    const baseUrl = `http://localhost:5000/api/book?pageSize=${pageSize}&pageNum=${pageNum}&sortBy=${sortBy}`;
+    const baseUrl = `${API_BASE}/api/book?pageSize=${pageSize}&pageNum=${pageNum}&sortBy=${sortBy}`;
     const url = selectedCategory
       ? `${baseUrl}&category=${encodeURIComponent(selectedCategory)}`
       : baseUrl;
@@ -97,10 +100,21 @@ function BookList() {
   return (
     <div className="container py-4">
       <div className="row align-items-end mb-3">
-        <div className="col-12 col-md-8">
+        <div className="col-12 col-md-6">
           <h1 className="mb-2 mb-md-0">Bookstore</h1>
         </div>
-        <div className="col-12 col-md-4">
+        <div className="col-12 col-md-6 d-flex justify-content-md-end align-items-center gap-3">
+          <a
+            href="https://github.com/YOUR-USERNAME/YOUR-REPO-NAME"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-outline-secondary btn-sm"
+          >
+            <i className="fab fa-github me-1"></i>View on GitHub
+          </a>
+          <Link to="/adminbooks" className="btn btn-outline-dark btn-sm">
+            Admin
+          </Link>
           <CartSummary />
         </div>
       </div>
