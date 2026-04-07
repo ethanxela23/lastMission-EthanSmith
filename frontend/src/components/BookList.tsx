@@ -105,7 +105,7 @@ function BookList() {
         </div>
         <div className="col-12 col-md-6 d-flex justify-content-md-end align-items-center gap-3">
           <a
-            href="https://github.com/YOUR-USERNAME/YOUR-REPO-NAME"
+            href="https://github.com/ethanxela23/lastMission-EthanSmith"
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-outline-secondary btn-sm"
